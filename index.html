@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CSS Specificity</title>
+    <link rel="stylesheet" href="Style.CSS" />
+  </head>
+  <body>
+    <h1>CSS Specificity Battle</h1>
+
+    <!-- Inline style -->
+    <!-- Specificity: (1,0,0,0) → Highest. Beats ID, class, element -->
+    <!-- Prediction: color: red will win over all other color rules -->
+    <p id="main-text" class="box" data-test="demo" style="color: red">
+      I am the element. Check DevTools to see which styles win!
+    </p>
+
+    <h3>Expected winner for each property:</h3>
+    <ul>
+      <li>
+        <strong>color</strong>: red won because the rule was directly on the "p"
+        element which beats any style from the stylesheet.
+      </li>
+      <li>
+        <strong>background</strong>: black won because of the "! important"
+        decalaration. Its like a bully, it doesn't matter if other rules are
+        stronger if a CSS code has that on it it always comes on top.That why
+        even other CSS code in the stylesheet didn't work.
+      </li>
+      <li>
+        <strong>border</strong>: 3px solid red won because the ID which stronger
+        than class selectors. So it beats purple and black boders in the
+        stylsheet.
+      </li>
+      <li>
+        <strong>padding</strong>: 20px won because only one rule talked about
+        padding.
+      </li>
+    </ul>
+  </body>
+</html>
